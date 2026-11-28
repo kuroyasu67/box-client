@@ -683,8 +683,9 @@ cargo test --doc --all-features
 Gitフックを導入する。
 Gitフックの定義は`.pre-commit-config.yaml`に記述する。
 Gitフックは`cargo deny check`、`taplo fmt --check`および`cargo nextest run`を実行するため、`cargo-deny`、`taplo-cli`および`cargo-nextest`もインストールする。
-コミット時は書式、シークレット、依存クレート、ワークフローおよび英単語の綴りを検査し、プッシュ時はClippyとテストを実行する。
-シークレットの検出（`gitleaks`）とワークフローの検査（`actionlint`）は、Dockerのイメージで実行するため、Dockerも導入する。
+Gitフックは、コミット時に書式、シークレット、依存クレート、ワークフローおよび英単語の綴りを検査し、プッシュ時にClippyとテストを実行する。
+シークレットの検出（`gitleaks`）とワークフローの検査（`actionlint`）は、Dockerのイメージで実行する。
+したがって、開発者は、Dockerも導入する。
 導入する版は、CIで使う版と揃える（[開発ツール](docs/development-tools.md#開発者が導入するツール)を参照）。
 
 ```shell
