@@ -201,17 +201,23 @@ Gitのフックは、手元で省略できる。
 
 | 対象 | 更新の方法 |
 | --- | --- |
-| クレート | 間接的な依存を含めて更新する。`versioning-strategy`は既定の`auto`とし、`Cargo.toml`の版の範囲内の更新では`Cargo.lock`のみを更新し、範囲を超える更新では`Cargo.toml`と`Cargo.lock`を更新する。マイナーとパッチの更新は、1つのPull Requestにまとめる |
+| クレート | 間接的な依存を含めて更新する。`versioning-strategy`は既定の`auto`とし、`Cargo.toml`の版の範囲内の更新では`Cargo.lock`のみを更新し、範囲を超える更新では`Cargo.toml`と`Cargo.lock`を更新する。マイナーとパッチの更新、メジャー版の更新およびセキュリティ更新を、それぞれ1つのPull Requestにまとめる。Dependabotは`0.Y.Z`のクレートの`Y`の更新をメジャー版の更新として扱うため、メジャー版の更新も1つにまとめ、Pull Requestの数を抑える |
 | Rustの版 | `rust-toolchain.toml`を更新する。`Cargo.toml`の`rust-version`（MSRV）は更新しない |
-| GitHub Actions | コミットのハッシュと、コメントの版を更新する。マイナーとパッチの更新は、1つのPull Requestにまとめる |
-| Gitのフック | `.pre-commit-config.yaml`のフックの版を更新する |
+| GitHub Actions | コミットのハッシュと、コメントの版を更新する。メジャー版を含む更新を1つのPull Requestに、セキュリティ更新を別の1つのPull Requestにまとめる |
+| Gitのフック | `.pre-commit-config.yaml`のフックの版を更新する。メジャー版を含む更新を1つのPull Requestに、セキュリティ更新を別の1つのPull Requestにまとめる |
 
 その他の方針は、次のとおりである。
 
-- Dependabotは、`Asia/Tokyo`の時刻で毎週月曜日の0時に、更新を作成する。
+- Dependabotは、クレートとRustの版の更新を、`Asia/Tokyo`の時刻で毎週月曜日の0時に作成する。
+- Dependabotは、GitHub ActionsとGitのフックの更新を、`Asia/Tokyo`の時刻で毎月1日の0時に作成する。
+  GitHub ActionsとGitのフックは、本番環境に配置されず、更新をCIの実行そのもので検査するためである。
+- セキュリティ更新は、確認の頻度によらず、脆弱性が報告された時点で作成される。
 - Dependabotは、公開から7日を経過した版のみを取り込む。
   公開の直後に取り下げられた版や、乗っ取られて公開された版を、取り込まないためである。
   `zizmor`は、7日より短い`cooldown`を指摘する。
+- まとめたPull Requestで、一部の依存関係の更新がCIを失敗させた場合は、Pull Requestのブランチで修正する。
+  すぐに取り込めない場合は、その依存関係の更新を`.github/dependabot.yml`の`ignore`に加え、理由をコメントに記述する。
+  `@dependabot ignore`のコメントによる除外は、除外の条件と理由が`.github/dependabot.yml`に残らないため、使わない。
 - 新しい安定版のRustで追加されたリンターにより、Clippyの警告が出た場合は、Rustの版を更新するPull Requestで修正する。
 
 ### 手動で揃える箇所
