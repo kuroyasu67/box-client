@@ -20,11 +20,22 @@ updates:
     # 依存クレートの脆弱性は、間接的な依存で報告されることが多いため、間接的な依存もCargo.lockで更新する。
     allow:
       - dependency-type: all
-    # Pull Requestの数を抑えるため、破壊的でない更新を1つのPull Requestにまとめる。
+    # Pull Requestの数を抑えるため、メジャー版を除く更新、メジャー版の更新およびセキュリティ更新を、それぞれ1つのPull Requestにまとめる。
+    # Dependabotは、0.Y.ZのクレートのYの更新をメジャー版の更新として扱う。
+    # 0.Y.Zのクレートは多く、メジャー版の更新をクレートごとのPull Requestにすると、Pull Requestの数が増える。
+    # したがって、メジャー版の更新も1つのPull Requestにまとめる。
     groups:
-      crates:
+      cargo-minor-and-patch:
+        applies-to: version-updates
         patterns: ["*"]
         update-types: [minor, patch]
+      cargo-major:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: [major]
+      cargo-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   # Dependabotは、rust-toolchain.tomlのRustの版を更新する。Cargo.tomlのrust-version（MSRV）は更新しない。
   - package-ecosystem: rust-toolchain
@@ -38,27 +49,39 @@ updates:
       default-days: 7
 
   # Dependabotは、コミットのハッシュで指定したActionsのハッシュと、版のコメントを更新する。
+  # GitHub ActionsとGitのフックは、本番環境に配置されず、更新をCIの実行そのもので検査する。
+  # したがって、月1回確認し、メジャー版の更新も含めて1つのPull Requestにまとめる。
+  # セキュリティ更新は、確認の頻度によらず、脆弱性が報告された時点で作成される。
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "00:00"
       timezone: Asia/Tokyo
     cooldown:
       default-days: 7
     groups:
       github-actions:
+        applies-to: version-updates
         patterns: ["*"]
-        update-types: [minor, patch]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   # Dependabotは、.pre-commit-config.yamlのフックの版を更新する。
+  # 確認の頻度とまとめ方は、github-actionsと同じ理由で、github-actionsと同じとする。
   - package-ecosystem: pre-commit
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "00:00"
       timezone: Asia/Tokyo
     cooldown:
       default-days: 7
+    groups:
+      pre-commit:
+        applies-to: version-updates
+        patterns: ["*"]
+      pre-commit-security:
+        applies-to: security-updates
+        patterns: ["*"]
