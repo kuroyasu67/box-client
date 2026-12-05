@@ -11,7 +11,7 @@ use serde::Deserialize;
 #[non_exhaustive]
 pub enum BoxClientError {
     /// BOX設定ファイルのオープンエラー
-    #[error("Failed to open config file: {path}")]
+    #[error("failed to open config file: {path}")]
     OpenConfigFile {
         /// BOX設定ファイルのパス
         path: PathBuf,
@@ -22,7 +22,7 @@ pub enum BoxClientError {
     },
 
     /// BOX設定ファイルの解析エラー
-    #[error("Failed to parse config file: {path}")]
+    #[error("failed to parse config file: {path}")]
     ParseConfig {
         /// BOX設定ファイルのパス
         path: PathBuf,
@@ -33,11 +33,11 @@ pub enum BoxClientError {
     },
 
     /// 再試行設定の不正エラー
-    #[error("Invalid retry policy: {0}")]
+    #[error("invalid retry policy: {0}")]
     InvalidRetryPolicy(&'static str),
 
     /// タイムアウト設定の不正エラー
-    #[error("Invalid timeout config: {0}")]
+    #[error("invalid timeout config: {0}")]
     InvalidTimeoutConfig(&'static str),
 
     /// アクセストークンを有効期限のどれだけ前に取得し直すかの設定が上限を超えたエラー
@@ -51,7 +51,7 @@ pub enum BoxClientError {
     },
 
     /// アップロードするファイルの読み込みエラー
-    #[error("Failed to read file: {path}")]
+    #[error("failed to read file: {path}")]
     ReadFile {
         /// アップロードするファイルのパス
         path: PathBuf,
@@ -62,7 +62,7 @@ pub enum BoxClientError {
     },
 
     /// ダウンロードしたファイルの書き込みエラー
-    #[error("Failed to write file: {path}")]
+    #[error("failed to write file: {path}")]
     WriteFile {
         /// ダウンロードしたファイルを保存するパス
         path: PathBuf,
@@ -112,18 +112,18 @@ pub enum BoxClientError {
     },
 
     /// APIメソッドの引数の不正エラー
-    #[error("Invalid argument: {0}")]
+    #[error("invalid argument: {0}")]
     InvalidArgument(&'static str),
 
     /// BOXが想定外のレスポンスを返したエラー
-    #[error("Unexpected response: {0}")]
+    #[error("unexpected response: {0}")]
     UnexpectedResponse(&'static str),
 
     /// BOXクライアントがリクエストを送信するURLの不正エラー
     ///
     /// これらのURLは、アクセストークン、クライアントシークレットおよびJWTアサーションを送信する先である。
     /// したがって、BOXクライアントは条件を満たさないURLを拒否する。
-    #[error("Invalid {name}: {url:?} ({reason})")]
+    #[error("invalid {name}: {url:?} ({reason})")]
     InvalidEndpointUrl {
         /// 設定の名前（`api_base_url`、`upload_base_url`または`token_url`）
         name: &'static str,
@@ -141,49 +141,49 @@ pub enum BoxClientError {
     /// プロキシのURLの不正エラー
     ///
     /// プロキシのURLは認証情報を含みうるため、エラーにはURLを含めずに、拒否した理由だけを含める。
-    #[error("Invalid proxy URL: {0}")]
+    #[error("invalid proxy URL: {0}")]
     InvalidProxyUrl(&'static str),
 
     /// ベースURLの不正エラー
-    #[error("Invalid base URL: {0}")]
+    #[error("invalid base URL: {0}")]
     InvalidBaseUrl(String),
 
     /// パス要素の不正エラー
     ///
     /// 空文字列、`.`または`..`をパス要素に指定すると、意図しないエンドポイントを呼び出すため拒否する。
-    #[error("Invalid path segment: {0:?}")]
+    #[error("invalid path segment: {0:?}")]
     InvalidPathSegment(String),
 
     /// リクエストヘッダーの値の不正エラー
-    #[error("Invalid header value")]
+    #[error("invalid header value")]
     InvalidHeaderValue(#[source] reqwest::header::InvalidHeaderValue),
 
     /// リクエストボディの検証エラー
     ///
     /// BOXに送信する前に、BOXが拒否する値をクライアント側で検出した場合に返す。
-    #[error("Invalid request body")]
+    #[error("invalid request body")]
     InvalidRequestBody(#[source] ValidationError),
 
     /// リクエストボディのシリアライズエラー
-    #[error("Failed to serialize request body")]
+    #[error("failed to serialize request body")]
     SerializeBody(#[source] serde_json::Error),
 
     /// 秘密鍵の復号エラー
     ///
     /// 復号した秘密鍵をPEM形式に変換できない場合も、このエラーを返す。
-    #[error("Failed to decrypt private key")]
+    #[error("failed to decrypt private key")]
     DecryptPrivateKey(#[source] CryptoError),
 
     /// 復号した秘密鍵から署名鍵を作成できないエラー
-    #[error("Failed to create signing key")]
+    #[error("failed to create signing key")]
     CreateSigningKey(#[source] CryptoError),
 
     /// JWTアサーションの署名エラー
-    #[error("Failed to sign JWT assertion")]
+    #[error("failed to sign JWT assertion")]
     SignAssertion(#[source] CryptoError),
 
     /// システム時刻の取得エラー
-    #[error("Failed to get system time")]
+    #[error("failed to get system time")]
     SystemTime(#[from] std::time::SystemTimeError),
 
     /// HTTP通信エラー
@@ -191,7 +191,7 @@ pub enum BoxClientError {
     Http(#[from] reqwest::Error),
 
     /// 成功レスポンスのボディのデシリアライズエラー
-    #[error("Failed to deserialize response body")]
+    #[error("failed to deserialize response body")]
     DeserializeResponse(#[source] serde_json::Error),
 
     /// BOXのエラーレスポンス
@@ -482,8 +482,8 @@ mod test_box_client_error {
 
     /// BOX設定ファイルのエラーのメッセージに、ファイルのパスを含めることを確認
     #[rstest]
-    #[case::open_config_file(open_config_file, "Failed to open config file: config.json")]
-    #[case::parse_config(parse_config, "Failed to parse config file: config.json")]
+    #[case::open_config_file(open_config_file, "failed to open config file: config.json")]
+    #[case::parse_config(parse_config, "failed to parse config file: config.json")]
     fn test_config_file_message(
         #[case] error: fn() -> anyhow::Result<BoxClientError>,
         #[case] expected: &str,
