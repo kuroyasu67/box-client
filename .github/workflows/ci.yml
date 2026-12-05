@@ -55,7 +55,7 @@ jobs:
         with:
           persist-credentials: false
       # .pre-commit-config.yamlに定義したgitleaks-dockerのフックを実行し、フックと同じ版のgitleaksを、Dockerのイメージで使う。
-      - uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3 # v3.1.1
+      - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
           # Dependabotは、Actionsの入力に記述した版を更新しないため、手動で更新する。
           prek-version: 0.5.12
@@ -82,7 +82,7 @@ jobs:
         with:
           tool: taplo@0.10.0
       # actionlint-dockerとgitleaks-dockerのフックは、ランナーに導入済みのDockerで実行する。
-      - uses: j178/prek-action@7b101f8338a08d2bd6fdb3625e4e7692428763a3 # v3.1.1
+      - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with:
           # Dependabotは、Actionsの入力に記述した版を更新しないため、手動で更新する。
           prek-version: 0.5.12
