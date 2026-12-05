@@ -11,7 +11,7 @@ repository = "https://github.com/kuroyasu67/box-client"
 # 利用者がビルドできる最小のRustの版。開発とCIで使う版は、rust-toolchain.tomlで固定する。
 # CIのMSRVのジョブが、この版でライブラリをビルドできることを確認する。
 rust-version = "1.91"
-version      = "0.3.0"
+version      = "0.4.0"
 
 [dependencies]
 base64 = "0.23"
