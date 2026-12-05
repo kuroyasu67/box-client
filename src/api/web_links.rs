@@ -1019,7 +1019,7 @@ mod test_update_web_link {
         }
     }
 
-    /// 更新する属性だけをボディで送信し、`ETag`を指定した場合だけIf-Matchヘッダーを送信することを確認
+    /// 更新する属性だけをボディで送信し、`ETag`を指定した場合だけ`If-Match`ヘッダーを送信することを確認
     #[rstest]
     #[case::rename(Update::Rename("Example"), json!({"name": "Example"}), None)]
     #[case::rename_with_etag(Update::Rename("Example"), json!({"name": "Example"}), Some("1"))]
@@ -1146,7 +1146,7 @@ mod test_delete_web_link {
     /// WebリンクのAPIのパス
     const WEB_LINK_PATH: &str = "/2.0/web_links/123";
 
-    /// `DELETE /web_links/{web_link_id}`を呼び出し、`ETag`を指定した場合だけIf-Matchヘッダーを送信することを確認
+    /// `DELETE /web_links/{web_link_id}`を呼び出し、`ETag`を指定した場合だけ`If-Match`ヘッダーを送信することを確認
     #[rstest]
     #[case::without_etag(None)]
     #[case::with_etag(Some("1"))]

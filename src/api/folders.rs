@@ -757,8 +757,9 @@ impl BoxClient {
     /// ロックの間は、これらのフォルダを移動、コピー、削除または復元できない。
     ///
     /// HTTPメソッドがPOSTであるため、冪等でないリクエストとして送信する。
-    /// 5xxまたはタイムアウトの後に再送すると、BOXがコピーを完了していた場合は409を受け取り、
-    /// 名前が異なる場合はフォルダを重複してコピーするおそれがあるためである。
+    /// 5xxまたはタイムアウトの後に再送すると、BOXがコピーを完了していた場合は、同じ名前の項目がコピー先に存在するため、
+    /// 409（`item_name_in_use`）を受け取る。
+    /// その結果、コピーに成功したにもかかわらず、エラーを返すおそれがあるためである。
     /// したがって、429、エラーコードが`operation_blocked_temporary`の409および接続エラーの後にのみ再試行する。
     ///
     /// # Arguments
@@ -1967,7 +1968,7 @@ mod test_update_folder {
         }
     }
 
-    /// 更新する属性だけをボディで送信し、`ETag`を指定した場合だけIf-Matchヘッダーを送信することを確認
+    /// 更新する属性だけをボディで送信し、`ETag`を指定した場合だけ`If-Match`ヘッダーを送信することを確認
     ///
     /// 説明を削除する空文字列と、上限の文字数の説明も送信できることを確認する。
     /// ユーザーを移動先に指定した場合は、ルートフォルダのIDとユーザーIDを送信することを確認する。
@@ -2165,7 +2166,7 @@ mod test_delete_folder {
     /// フォルダのAPIのパス
     const FOLDER_PATH: &str = "/2.0/folders/123";
 
-    /// フォルダのAPIへのDELETEリクエストのクエリ文字列とIf-Matchヘッダーを返す。
+    /// フォルダのAPIへのDELETEリクエストのクエリ文字列と`If-Match`ヘッダーを返す。
     async fn delete_requests(server: &MockServer) -> Vec<(String, Option<String>)> {
         requests(server, "DELETE", FOLDER_PATH)
             .await
@@ -2174,7 +2175,7 @@ mod test_delete_folder {
             .collect()
     }
 
-    /// オプションに応じて、recursiveクエリパラメーターとIf-Matchヘッダーを送信することを確認
+    /// オプションに応じて、recursiveクエリパラメーターと`If-Match`ヘッダーを送信することを確認
     #[rstest]
     #[case::default(DeleteFolderOptions::default(), "", None)]
     #[case::recursive(

@@ -326,7 +326,7 @@ pub(crate) async fn create_client_with_upload_concurrency(
 ///
 /// この関数は、モックサーバーの`http_method`と`request_path`に`status`のエラーレスポンスを登録し、
 /// 再試行を有効にしたBOXクライアントで`call`を呼び出す。
-/// そして、`call`がステータスが`status`の[`BoxClientError::Api`]を返すこと、および
+/// そして、`call`がステータス`status`の[`BoxClientError::Api`]を返すこと、および
 /// BOXクライアントがリクエストを1回だけ送信したことを確認する。
 pub(crate) async fn assert_not_retried<T: std::fmt::Debug>(
     http_method: &str,

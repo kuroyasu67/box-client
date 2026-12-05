@@ -898,7 +898,7 @@ mod test_delete_file_version {
     /// ファイルのバージョンのAPIのパス
     const VERSION_PATH: &str = "/2.0/files/12345/versions/67890";
 
-    /// `ETag`を指定した場合だけ、If-Matchヘッダーを送信してバージョンを削除することを確認
+    /// `ETag`を指定した場合だけ、`If-Match`ヘッダーを送信してバージョンを削除することを確認
     #[rstest]
     #[case::without_etag(None)]
     #[case::with_etag(Some("1"))]

@@ -341,6 +341,7 @@ impl BoxClient {
     /// `path`からファイル名を取得できない場合は、リクエストを送信せずに[`BoxClientError::InvalidArgument`]を返す。
     /// `download_url`を解釈できない場合、または`download_url`のスキームが`https`でない場合は、
     /// リクエストを送信せずに[`BoxClientError::UnexpectedResponse`]を返す。
+    /// ただし、ホストが`localhost`またはループバックアドレスの場合は、スキームが`http`のURLも受け付ける。
     /// 一時ファイルの作成、書き込み、または保存先への移動に失敗した場合は、[`BoxClientError::WriteFile`]を返す。
     /// BOXがエラーレスポンスを返した場合は、[`BoxClientError::Api`]を返す。主なステータスは次のとおり。
     ///
