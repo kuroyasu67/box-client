@@ -1,4 +1,4 @@
-# Gitのフックの定義。prekで実行する（`prek install`で導入する）。
+# Gitフックの定義。prekで実行する（`prek install`で導入する）。
 # 速い検査はコミット時に、時間のかかる検査はプッシュ時に実行する。
 # pre-commitと互換性を保つため、prekに固有のprek.tomlではなく、このファイルに記述する。
 default_install_hook_types: [pre-commit, pre-push]

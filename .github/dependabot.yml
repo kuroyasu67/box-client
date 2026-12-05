@@ -5,7 +5,7 @@ version: 2
 
 updates:
   # versioning-strategyは、既定のautoとする。
-  # ライブラリーでは、Cargo.tomlの版の範囲内の更新ではCargo.lockのみを更新し、範囲を超える更新ではCargo.tomlも更新する。
+  # ライブラリでは、Cargo.tomlの版の範囲内の更新ではCargo.lockのみを更新し、範囲を超える更新ではCargo.tomlも更新する。
   - package-ecosystem: cargo
     directory: /
     schedule:
@@ -49,7 +49,7 @@ updates:
       default-days: 7
 
   # Dependabotは、コミットのハッシュで指定したActionsのハッシュと、版のコメントを更新する。
-  # GitHub ActionsとGitのフックは、本番環境に配置されず、更新をCIの実行そのもので検査する。
+  # GitHub ActionsとGitフックは、本番環境に配置されず、更新をCIの実行そのもので検査する。
   # したがって、月1回確認し、メジャー版の更新も含めて1つのPull Requestにまとめる。
   # セキュリティ更新は、確認の頻度によらず、脆弱性が報告された時点で作成される。
   - package-ecosystem: github-actions

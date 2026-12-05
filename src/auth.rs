@@ -261,7 +261,7 @@ impl TokenManager {
     ///
     /// # Errors
     ///
-    /// 秘密鍵を復号できない場合はエラーを返す。
+    /// 秘密鍵を復号できない場合、または署名鍵を作成できない場合はエラーを返す。
     pub(crate) fn new(
         http_client: reqwest::Client,
         config: &BoxConfig,

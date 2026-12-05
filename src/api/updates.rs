@@ -248,7 +248,7 @@ impl<'a> SharedLinkSettings<'a> {
         self
     }
 
-    /// ワンタイムパスコードの設定を設定する。
+    /// ワンタイムパスコードを設定する。
     #[must_use]
     pub fn with_one_time_passcode(mut self, one_time_passcode: OneTimePasscode<'a>) -> Self {
         self.one_time_passcode = Some(one_time_passcode);

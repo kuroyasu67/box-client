@@ -1,8 +1,8 @@
 # 開発ツール
 
 本文書は、組織の[ソフトウェア開発標準](https://github.com/dncinc-ict/software-development-standards)に従って、本リポジトリで定める設定を記述する。
-対象は、標準と異なる運用、ブランチとリリース、プロジェクトの種類と版、Rustの版、リンターとフォーマッター、Gitのフック、テスト、CI、依存関係の自動更新およびクレートの版の指定である。
-Gitのフックの導入は、READMEの「開発環境」に記述する。
+対象は、標準と異なる運用、ブランチとリリース、プロジェクトの種類と版、Rustの版、リンターとフォーマッター、Gitフック、テスト、CI、依存関係の自動更新およびクレートの版の指定である。
+Gitフックの導入は、READMEの「開発環境」に記述する。
 
 ## 標準と異なる運用
 
@@ -18,7 +18,7 @@ Gitのフックの導入は、READMEの「開発環境」に記述する。
 
 ## ブランチとリリース
 
-ブランチは、標準の[ブランチの運用](https://github.com/dncinc-ict/software-development-standards/blob/main/documents/branching.md)のとおり、GitHub Flow（`main`ブランチと作業ブランチ）で運用する。
+ブランチは、標準の[ブランチの運用](https://github.com/dncinc-ict/software-development-standards/blob/main/documents/branches.md)のとおり、GitHub Flow（`main`ブランチと作業ブランチ）で運用する。
 
 - `main`ブランチは、ルールセット（定義は`.github/rulesets/main.json`）で保護し、変更はすべて、`CI result`の成功を必須とするPull Requestで取り込む。
   マージの方法は、マージコミットのみとする。
@@ -29,7 +29,7 @@ Gitのフックの導入は、READMEの「開発環境」に記述する。
 
 ## プロジェクトの種類と版
 
-本クレートは、利用者が依存して使うライブラリーである。
+本クレートは、利用者が依存して使うライブラリである。
 誤ってcrates.ioに公開しないように、`Cargo.toml`に`publish = false`を指定する。
 
 - 版は、`Cargo.toml`の`[package]`の`version`に記述する。
@@ -49,12 +49,12 @@ Gitのフックの導入は、READMEの「開発環境」に記述する。
 | `Cargo.toml`の`rust-version` | 本クレートの利用者がビルドできる、最小のRustの版（MSRV）を示す |
 
 - `rustup`は、`rust-toolchain.toml`に指定した版のツールチェーンを、初めて`cargo`を実行したときに自動で導入する。
-  導入するコンポーネントは、GitのフックとCIで使う`clippy`と`rustfmt`のみとする（`profile = "minimal"`）。
+  導入するコンポーネントは、GitフックとCIで使う`clippy`と`rustfmt`のみとする（`profile = "minimal"`）。
 - 最新の安定版への追随は、[依存関係の自動更新](#依存関係の自動更新)で、`rust-toolchain.toml`を更新して行う。
 - `rust-version`を開発に使う版まで上げると、古いRustを使う利用者がビルドできなくなるため、`rust-version`は、必要になったときのみ手動で上げる。
 - resolver 3は、`rust-version`の版でビルドできる依存クレートの版を、`Cargo.lock`に選ぶ。
   したがって、`Cargo.lock`を更新しても、MSRVでビルドできない版は取り込まれにくい。
-- CIの`msrv`ジョブが、`rust-version`の版のツールチェーンで、ライブラリーをビルドできることを確認する。
+- CIの`msrv`ジョブが、`rust-version`の版のツールチェーンで、ライブラリをビルドできることを確認する。
   テストとサンプルの依存は、利用者のビルドに影響しないため、MSRVでは検査しない。
 - `clippy.toml`に`msrv`を記述しない。
   Clippyは、`Cargo.toml`の`rust-version`を読み、MSRVで使えない機能を提案しない。
@@ -62,7 +62,7 @@ Gitのフックの導入は、READMEの「開発環境」に記述する。
 ## リンターとフォーマッター
 
 リンターの設定は、`Cargo.toml`の`[lints]`に記述する。
-標準の既定（`unsafe_code = "forbid"`、`clippy::all`、`clippy::dbg_macro`、`clippy::todo`、`clippy::unimplemented`および`clippy::unwrap_used`）と、標準がライブラリーで有効にするとした次を、有効にする。
+標準の既定（`unsafe_code = "forbid"`、`clippy::all`、`clippy::dbg_macro`、`clippy::todo`、`clippy::unimplemented`および`clippy::unwrap_used`）と、標準がライブラリで有効にするとした次を、有効にする。
 
 - `missing_docs`: 公開項目のドキュメントの漏れを検出する。
 - `clippy::pedantic`: 公開するAPIの設計を、より厳しく検査する。
@@ -78,9 +78,9 @@ Gitのフックの導入は、READMEの「開発環境」に記述する。
 `Cargo.toml`などのTOMLのファイルは、[Taplo](https://taplo.tamasfe.dev/)で整形し、設定は`taplo.toml`に記述する。
 `taplo.toml`では、エントリーの`=`の位置を揃え（`align_entries`）、キーを並べ替える（`reorder_keys`）。
 
-## Gitのフック
+## Gitフック
 
-Gitのフックは、[`prek`](https://github.com/j178/prek)で管理する。
+Gitフックは、[`prek`](https://github.com/j178/prek)で管理する。
 設定は、`pre-commit`と互換性のある`.pre-commit-config.yaml`に記述し、`prek`に固有の`prek.toml`は使わない。
 
 | 時点 | ツール | 目的 |
@@ -107,12 +107,12 @@ Gitのフックは、[`prek`](https://github.com/j178/prek)で管理する。
 
 ### 開発者が導入するツール
 
-フックとテストで使う、次のツールは、開発者が導入する。
+フック、テストおよび使用されていない依存クレートの検出で使う、次のツールは、開発者が導入する。
 CIで使うツールと同じ版を導入する。
 
 | ツール | 版 | 用途 |
 | --- | --- | --- |
-| [`prek`](https://github.com/j178/prek) | 0.5.12 | Gitのフックの管理 |
+| [`prek`](https://github.com/j178/prek) | 0.5.12 | Gitフックの管理 |
 | [`taplo`](https://taplo.tamasfe.dev/) | 0.10.0 | TOMLのファイルの書式の検査と整形 |
 | [`cargo-nextest`](https://nexte.st/) | 0.9.152 | 単体テストの実行 |
 | [`cargo-deny`](https://github.com/EmbarkStudios/cargo-deny) | 0.22.1 | 依存クレートの検査 |
@@ -138,7 +138,7 @@ cargo nextest run --all-features
 cargo test --doc --all-features
 ```
 
-テストは、プッシュ時のGitのフックとCIで実行する。
+テストは、プッシュ時のGitフックとCIで実行する。
 
 ## CI
 
@@ -150,14 +150,14 @@ CIは、GitHub Actionsの`.github/workflows/ci.yml`で実行する。
 手動で実行するCIは、Pull Requestの検査と結果が食い違うことがあるため、`workflow_dispatch`では起動しない。
 ランナーの不調などで失敗したCIは、Pull Requestの画面で、失敗した実行を実行し直す（「Re-run jobs」）。
 
-Gitのフックは、手元で省略できる。
+Gitフックは、手元で省略できる。
 したがって、CIで同じ検査を実行し、CIを最終の関門とする。
 
 | ジョブ | 内容 |
 | --- | --- |
 | `changes` | Pull Requestで変更したファイルから、検査のジョブを実行するかを判定する |
 | `secrets` | `prek run gitleaks-docker --all-files`で、シークレットを検出する。変更したファイルの判定にかかわらず、すべてのPull Requestで実行する |
-| `hooks` | `prek run --all-files`で、コミット時の[Gitのフック](#gitのフック)を実行する。`gitleaks-docker`と`cargo-deny`は、`secrets`ジョブと`deny`ジョブで実行するため、除く（`SKIP`） |
+| `hooks` | `prek run --all-files`で、コミット時の[Gitフック](#gitフック)を実行する。`gitleaks-docker`と`cargo-deny`は、`secrets`ジョブと`deny`ジョブで実行するため、除く（`SKIP`） |
 | `clippy` | `cargo clippy --workspace --all-targets --all-features --locked -- -D warnings`を実行する |
 | `docs` | ドキュメントの誤り（例: 存在しない項目へのリンク）を検出するため、`RUSTDOCFLAGS: -D warnings`で、`cargo doc --workspace --no-deps --all-features --locked`を実行する |
 | `unit-tests` | `cargo nextest run`と`cargo test --doc`で、単体テストとドキュメントテストを実行する |
@@ -204,13 +204,13 @@ Gitのフックは、手元で省略できる。
 | クレート | 間接的な依存を含めて更新する。`versioning-strategy`は既定の`auto`とし、`Cargo.toml`の版の範囲内の更新では`Cargo.lock`のみを更新し、範囲を超える更新では`Cargo.toml`と`Cargo.lock`を更新する。マイナーとパッチの更新、メジャー版の更新およびセキュリティ更新を、それぞれ1つのPull Requestにまとめる。Dependabotは`0.Y.Z`のクレートの`Y`の更新をメジャー版の更新として扱うため、メジャー版の更新も1つにまとめ、Pull Requestの数を抑える |
 | Rustの版 | `rust-toolchain.toml`を更新する。`Cargo.toml`の`rust-version`（MSRV）は更新しない |
 | GitHub Actions | コミットのハッシュと、コメントの版を更新する。メジャー版を含む更新を1つのPull Requestに、セキュリティ更新を別の1つのPull Requestにまとめる |
-| Gitのフック | `.pre-commit-config.yaml`のフックの版を更新する。メジャー版を含む更新を1つのPull Requestに、セキュリティ更新を別の1つのPull Requestにまとめる |
+| Gitフック | `.pre-commit-config.yaml`のフックの版を更新する。メジャー版を含む更新を1つのPull Requestに、セキュリティ更新を別の1つのPull Requestにまとめる |
 
 その他の方針は、次のとおりである。
 
 - Dependabotは、クレートとRustの版の更新を、`Asia/Tokyo`の時刻で毎週月曜日の0時に作成する。
-- Dependabotは、GitHub ActionsとGitのフックの更新を、`Asia/Tokyo`の時刻で毎月1日の0時に作成する。
-  GitHub ActionsとGitのフックは、本番環境に配置されず、更新をCIの実行そのもので検査するためである。
+- Dependabotは、GitHub ActionsとGitフックの更新を、`Asia/Tokyo`の時刻で毎月1日の0時に作成する。
+  GitHub ActionsとGitフックは、本番環境に配置されず、更新をCIの実行そのもので検査するためである。
 - セキュリティ更新は、確認の頻度によらず、脆弱性が報告された時点で作成される。
 - Dependabotは、公開から7日を経過した版のみを取り込む。
   公開の直後に取り下げられた版や、乗っ取られて公開された版を、取り込まないためである。
@@ -232,7 +232,7 @@ Dependabotは、ワークフローの`prek-version`のような、Actionsの入�
 
 ## クレートの版の指定
 
-本クレートは、利用者が依存して使うライブラリーである。
+本クレートは、利用者が依存して使うライブラリである。
 Cargoは、利用者のプロジェクトのすべての依存を通じて、1つのクレートにつき、互換性のある版を1つに揃える。
 したがって、`Cargo.toml`の版の下限を高くすると、利用者が使える版の組み合わせを狭める。
 

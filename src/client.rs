@@ -231,7 +231,7 @@ impl BoxClient {
 
     /// BOXが処理を終えるまで、リクエストを送信し直す。
     ///
-    /// BOXが202を返した場合は、`Retry-After`ヘッダーが示す時間だけ待機してから、同じリクエストを再送する。
+    /// BOXが202を返した場合は、`Retry-After`ヘッダーが示す時間にジッターを加算した時間だけ待機してから、同じリクエストを再送する。
     /// `Retry-After`ヘッダーがない場合は、再試行設定の指数バックオフで待機時間を決める。
     /// 202以外の成功レスポンスは、`read`で読み込む。
     /// 送信のたびに再試行設定に従って再試行するが、202の後の再送は、再試行設定の最大再試行回数に含めない。
@@ -804,7 +804,7 @@ impl BoxClientBuilder {
     /// - `api_base_url`、`upload_base_url`または`token_url`が条件を満たさない場合は、
     ///   [`BoxClientError::InvalidEndpointUrl`]を返す。
     ///
-    /// HTTPクライアントを作成できない場合、秘密鍵を復号できない場合、
+    /// HTTPクライアントを作成できない場合、秘密鍵を復号できない場合、署名鍵を作成できない場合、
     /// またはアクセストークンを取得できない場合もエラーを返す。
     pub async fn build(self) -> BoxClientResult<BoxClient> {
         self.validate()?;

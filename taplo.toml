@@ -1,4 +1,4 @@
-# TOMLのファイルの書式の設定。Gitのフックで`taplo fmt --check`により検査し、`taplo fmt`で整形する。
+# TOMLのファイルの書式の設定。Gitフックで`taplo fmt --check`により検査し、`taplo fmt`で整形する。
 exclude = ["target/**"]
 
 [formatting]

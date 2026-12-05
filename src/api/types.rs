@@ -334,8 +334,8 @@ impl<'a> UpdateItemOptions<'a> {
 pub struct DeleteItemOptions<'a> {
     /// 最後に取得したファイルまたはWebリンクの`ETag`
     ///
-    /// 指定した場合は、`If-Match`ヘッダーで送信する。ファイルが`ETag`の取得後に変更されていると、
-    /// BOXはファイルまたはバージョンを削除せずに412を返す。
+    /// 指定した場合は、`If-Match`ヘッダーで送信する。ファイルまたはWebリンクが`ETag`の取得後に変更されていると、
+    /// BOXはファイル、バージョンまたはWebリンクを削除せずに412を返す。
     pub etag: Option<&'a str>,
 }
 

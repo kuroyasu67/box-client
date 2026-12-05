@@ -960,7 +960,7 @@ impl BoxClient {
     /// またはファイルのコラボレーションで`options.can_view_path`を指定した場合は、
     /// リクエストを送信せずに[`BoxClientError::InvalidArgument`]を返す。
     /// BOXがエラーレスポンスを返した場合は、[`BoxClientError::Api`]を返す。
-    /// 例えば、情報バリアによってコラボレーションの作成を禁止している場合は、BOXはエラーコードが
+    /// 例えば、情報バリアがコラボレーションの作成を禁止している場合、BOXはエラーコードが
     /// `forbidden_by_policy`の403を返す。
     ///
     /// 再試行できないエラーが発生した場合、または再試行回数の上限に達した場合はエラーを返す。
@@ -1595,7 +1595,7 @@ mod test_collaboration_information {
                 .and_then(|r| r.user_has_strong_password),
             Some(true)
         );
-        // 2要素認証を求めていない場合は、BOXがnullを返す。
+        // BOXが`user_has_two_factor_authentication_enabled`にnullを返した場合は、`None`になる。
         assert_eq!(
             requirements.two_factor_authentication_requirement,
             Some(TwoFactorAuthenticationRequirement {

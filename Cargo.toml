@@ -9,7 +9,7 @@ name        = "box-client"
 publish    = false
 repository = "https://github.com/kuroyasu67/box-client"
 # 利用者がビルドできる最小のRustの版。開発とCIで使う版は、rust-toolchain.tomlで固定する。
-# CIのMSRVのジョブが、この版でライブラリーをビルドできることを確認する。
+# CIのMSRVのジョブが、この版でライブラリをビルドできることを確認する。
 rust-version = "1.91"
 version      = "0.3.0"
 
@@ -70,7 +70,7 @@ missing_docs = "warn"
 [lints.clippy]
 all      = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
-# 日本語のドキュメントでは、英字と日本語が連続する語を識別子と誤認するため無効にする
+# clippy::doc_markdownは、日本語のドキュメントで、英字と日本語が連続する語を識別子と誤認するため無効にする
 dbg_macro     = "warn"
 doc_markdown  = "allow"
 todo          = "warn"

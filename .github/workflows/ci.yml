@@ -1,4 +1,4 @@
-# Gitのフックと同じ検査、最小のRustの版でのビルドの検査および依存クレートの検査を実行する。
+# Gitフックと同じ検査、最小のRustの版でのビルドの検査および依存クレートの検査を実行する。
 # フックは手元で省略できるため、CIを最終の関門とする。
 # 方針は、docs/development-tools.mdの「CI」に記述する。
 name: CI
@@ -172,7 +172,7 @@ jobs:
           echo "MSRV=${msrv}" >> "${GITHUB_ENV}"
       # msrvジョブは、他のジョブと異なるツールチェーンを使うため、cacheジョブで作ったキャッシュを使えず、msrvジョブのためのキャッシュも作られない。
       # したがって、msrvジョブでは、Swatinem/rust-cacheを使わない。
-      # ライブラリーの利用者は、rust-versionの版でビルドする。テストとサンプルの依存は利用者に影響しないため、ライブラリーのみを検査する。
+      # ライブラリの利用者は、rust-versionの版でビルドする。テストとサンプルの依存は利用者に影響しないため、ライブラリのみを検査する。
       - run: cargo "+${MSRV}" check --workspace --lib --all-features --locked
 
   deny:
