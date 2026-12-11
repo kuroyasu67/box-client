@@ -1,24 +1,24 @@
 # 開発ツール
 
-本文書は、組織の[ソフトウェア開発標準](https://github.com/dncinc-ict/software-development-standards)に従って、本リポジトリで定める設定を記述する。
-対象は、標準と異なる運用、ブランチとリリース、プロジェクトの種類と版、Rustの版、リンターとフォーマッター、Gitフック、テスト、CI、依存関係の自動更新およびクレートの版の指定である。
+本文書は、本リポジトリで定める開発の設定と運用を記述する。
+対象は、タグとcrates.ioへの公開、ブランチとリリース、プロジェクトの種類と版、Rustの版、リンターとフォーマッター、Gitフック、テスト、CI、依存関係の自動更新およびクレートの版の指定である。
 Gitフックの導入は、READMEの「開発環境」に記述する。
 
-## 標準と異なる運用
+## タグとcrates.ioへの公開
 
-本リポジトリは、次の点で、標準と異なる運用をする。
+本リポジトリは、タグとcrates.ioへの公開を、次のとおり運用する。
 
 - 0.3.0までの版には、`v`を付けないタグ（`0.1.0`、`0.2.0`および`0.3.0`）を付けていた。
   利用者は、Gitのリポジトリから本クレートを取り込むときに、`v`を付けないタグの名前で参照しているおそれがある。
   したがって、`v`を付けないタグは、削除せずに残す。
-  あわせて、`v`を付けないタグと同じコミットに、標準の形式に従う注釈付きタグ（`v0.1.0`、`v0.2.0`および`v0.3.0`）を付けた。
-  0.4.0以降の版には、標準のとおり、`vX.Y.Z`の注釈付きタグのみを付ける。
+  あわせて、`v`を付けないタグと同じコミットに、`vX.Y.Z`の形式の注釈付きタグ（`v0.1.0`、`v0.2.0`および`v0.3.0`）を付けた。
+  0.4.0以降の版には、`vX.Y.Z`の注釈付きタグのみを付ける。
 - 本クレートは、crates.ioに公開せず、利用者はGitのリポジトリから取り込む。
   したがって、crates.ioへの公開を前提とする、`include`によるパッケージに含めるファイルの指定、`cargo-semver-checks`による互換性を壊す変更の検出、およびcrates.ioへの公開のワークフローは、適用しない。
 
 ## ブランチとリリース
 
-ブランチは、標準の[ブランチの運用](https://github.com/dncinc-ict/software-development-standards/blob/main/documents/branches.md)のとおり、GitHub Flow（`main`ブランチと作業ブランチ）で運用する。
+ブランチは、GitHub Flow（`main`ブランチと作業ブランチ）で運用する。
 
 - `main`ブランチは、ルールセット（定義は`.github/rulesets/main.json`）で保護し、変更はすべて、`CI result`の成功を必須とするPull Requestで取り込む。
   マージの方法は、マージコミットのみとする。
@@ -62,7 +62,8 @@ Gitフックの導入は、READMEの「開発環境」に記述する。
 ## リンターとフォーマッター
 
 リンターの設定は、`Cargo.toml`の`[lints]`に記述する。
-標準の既定（`unsafe_code = "forbid"`、`clippy::all`、`clippy::dbg_macro`、`clippy::todo`、`clippy::unimplemented`および`clippy::unwrap_used`）と、標準がライブラリで有効にするとした次を、有効にする。
+`unsafe_code = "forbid"`、`clippy::all`、`clippy::dbg_macro`、`clippy::todo`、`clippy::unimplemented`および`clippy::unwrap_used`を有効にする。
+本クレートはライブラリであるため、加えて次を有効にする。
 
 - `missing_docs`: 公開項目のドキュメントの漏れを検出する。
 - `clippy::pedantic`: 公開するAPIの設計を、より厳しく検査する。
@@ -182,7 +183,7 @@ Gitフックは、手元で省略できる。
 - ジョブごとに、`timeout-minutes`で実行時間の上限を設ける。
 - `cargo`のコマンドには`--locked`を指定し、`Cargo.lock`と`Cargo.toml`が食い違う場合は失敗させる。
 - `deny`ジョブは、Dependabotが`Cargo.lock`を更新しない間に公開された勧告も検出する。
-- 本クレートは、crates.ioに公開しないため、`semver-checks`ジョブは実行しない（[標準と異なる運用](#標準と異なる運用)を参照）。
+- 本クレートは、crates.ioに公開しないため、`semver-checks`ジョブは実行しない（[タグとcrates.ioへの公開](#タグとcratesioへの公開)を参照）。
 - ツールは、`taiki-e/install-action`で、次の版を導入する。
 
   | ツール | 版 | ジョブ |
