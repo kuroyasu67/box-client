@@ -38,8 +38,8 @@ reqwest = { version = "0.13", features = ["form", "json", "rustls"] }
 # BOXの設定ファイルの秘密情報を、serdeで読み込むため、serdeを有効にする。
 secrecy = { version = "0.10", features = ["serde"] }
 # APIのリクエストとレスポンスのシリアライズとデシリアライズを、deriveで実装するため、deriveを有効にする。
-serde      = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde      = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 sha1       = "0.11"
 thiserror  = "2"
 # 日時の書式化と解析（formattingとparsing）、およびserdeでのRFC 3339の日時の扱い（serde）を使う。
